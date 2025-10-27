@@ -1,0 +1,365 @@
+/*==================================
+  グローバル/共通スタイル
+  ==================================*/
+body {
+    max-width: 100%;
+    margin: 0 auto;
+    background-color: #fff6f3;
+    background-image: repeating-linear-gradient(135deg, rgba(160,0,0,0.02) 0px, rgba(160,0,0,0.02) 1px, transparent 1px, transparent 40px);
+    color: #3b1a11;
+    line-height: 1.8;
+    font-family: 'Noto Serif JP', serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* ページ全体の見出しの色 */
+h1, h2, h3, h4 {
+    color: #7a0000;
+    font-weight: 700;
+    font-family: 'Noto Serif JP', serif;
+}
+
+/*==================================
+  ヘッダー・ナビゲーション
+  ==================================*/
+header {
+    background-color: rgba(144, 8, 8, 0.95);
+    color: #fff;
+    padding: 15px 30px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    max-width: 100%;
+    left: 0;
+    transform: none;
+    z-index: 100;
+    box-sizing: border-box;
+}
+
+header h1 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: 1.8rem;
+    color: #ffdca3;
+    font-weight: 700;
+}
+
+.logo img,
+.logo {
+    height: 40px;
+    width: auto;
+    display: inline-block;
+}
+
+/* ⬇️ 修正: PC表示でナビゲーションを確実に表示するスタイル ⬇️ */
+nav {
+    /* PCではフレックスコンテナに戻す */
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    /* モバイル用の位置指定を解除 */
+    position: static;
+    transform: none;
+    max-height: none;
+    overflow: visible;
+}
+
+nav ul {
+    /* PC表示でリンクを横並びで確実に表示 */
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-direction: row; /* 横並びを明示 */
+}
+/* ⬆️ 修正終わり ⬆️ */
+
+nav a {
+    color: #fff5e6;
+    text-decoration: none;
+    transition: color 0.25s ease, transform 0.15s ease;
+    font-weight: 600;
+    font-size: 1.05rem;
+    padding: 6px 8px;
+}
+
+nav a:hover {
+    color: #ffd166;
+    transform: translateY(-2px);
+}
+
+/* ハンバーガーメニューのスタイル (PCでは非表示) */
+.hamburger-menu {
+    display: none; /* PCでは非表示 */
+    cursor: pointer;
+    position: relative;
+    z-index: 101;
+}
+
+.hamburger-menu span {
+    display: block;
+    width: 30px;
+    height: 3px;
+    background-color: #ffffff;
+    transition: all 0.3s;
+    border-radius: 2px;
+}
+
+.hamburger-menu span:nth-child(2) {
+    margin: 6px 0;
+}
+
+.hamburger-menu.close span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+.hamburger-menu.close span:nth-child(2) { opacity: 0; }
+.hamburger-menu.close span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+
+/*==================================
+  フォーム全体とページタイトル
+  ==================================*/
+main {
+    padding-top: 120px; /* 固定ヘッダーの高さ分＋少し余白 */
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.page-title {
+    font-size: 2.6rem;
+    text-align: center;
+    margin-bottom: 20px;
+    padding-top: 0;
+    color: #7a0000;
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 700;
+}
+
+.page-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 2px;
+    background-color: #d4af37;
+    margin: 10px auto 40px;
+}
+
+.Form-Container {
+    padding: 20px;
+}
+
+.Form {
+    max-width: 720px;
+    background-color: #ffffff;
+    padding: 36px 28px;
+    margin: 0 auto;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* フォーム項目のスタイル */
+.Form-Item {
+    border-top: 1px solid #e0e0e0;
+    padding: 25px 0;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 30px;
+}
+
+.Form-Item:first-of-type {
+    border-top: none;
+}
+
+.Form-Item.isMsg {
+    align-items: flex-start;
+}
+
+/* フォームラベル */
+.Form-Item-Label {
+    width: 100%;
+    max-width: 180px;
+    text-align: left;
+    font-weight: bold;
+    font-size: 1.05rem;
+    color: #4a4a4a;
+    padding-top: 5px;
+    flex-shrink: 0;
+}
+
+/* 必須マーク */
+.Form-Item-Label-Required {
+    border-radius: 4px;
+    margin-left: 8px;
+    padding: 4px 8px;
+    background: #7a0000;
+    color: #fff;
+    font-size: 0.8rem;
+}
+
+/* 入力フィールド */
+.Form-Item-Input,
+.Form-Item-Textarea {
+    flex: 1;
+    border: 1px solid #dcdcdc;
+    border-radius: 6px;
+    padding: 12px 1.2em;
+    width: 100%;
+    background: #fdfaf5;
+    font-size: 1rem;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.03);
+    transition: all 0.3s ease;
+}
+
+.Form-Item-Input:focus,
+.Form-Item-Textarea:focus {
+    border-color: #d4af37;
+    outline: none;
+    box-shadow: 0 0 5px rgba(212, 175, 55, 0.5);
+}
+
+.Form-Item-Textarea {
+    height: 180px;
+    resize: vertical;
+}
+
+/* 送信ボタン */
+.Form-Btn {
+    border-radius: 8px;
+    margin-top: 28px;
+    padding: 12px 28px;
+    font-size: 1.05rem;
+    background: #7a0000;
+    color: #fff;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: background 0.18s ease, transform 0.18s ease;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+}
+
+.Form-Btn:hover {
+    background: #a21b1b;
+    transform: translateY(-2px);
+}
+
+/* もし .btn-cta が使われているページにも対応するためのフォールバック */
+.btn-cta {
+    display: inline-block;
+    background: linear-gradient(90deg,#d45f3a,#a21b1b);
+    color: #fff8e8;
+    padding: 10px 22px;
+    border-radius: 20px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(160,0,0,0.12);
+    border: 1px solid rgba(255,255,255,0.04);
+}
+
+
+/*==================================
+  フッター共通スタイル
+  ==================================*/
+footer {
+    margin-top: 60px;
+    text-align: center;
+    position: relative;
+    width: 100%;
+    left: 0;
+    transform: none;
+    background-color: rgba(122, 0, 0, 0.95);
+    padding: 36px 20px;
+    color: #ffffff;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+footer p {
+    margin: 5px 0;
+    color: #ffffff;
+}
+
+footer a {
+    color: #ffffff;
+    text-decoration: underline;
+    transition: color 0.3s ease;
+    padding: 0;
+    border: none;
+}
+
+footer a:hover {
+    color: #ffd166;
+}
+
+
+/*==================================
+  レスポンシブデザイン
+  ==================================*/
+@media screen and (max-width: 768px) {
+    /* PC用ナビゲーションを非表示にし、ハンバーガーメニューを表示 */
+    nav {
+        /* モバイル時はナビ全体を非表示（JSで開閉制御） */
+        display: none;
+    }
+    .hamburger-menu {
+        display: block; /* モバイル時はハンバーガーアイコンを表示 */
+    }
+
+    /* ⬇️ モバイルメニューの格納・展開 ⬇️ */
+    #main-nav {
+        position: fixed;
+        top: 70px;
+        right: 0;
+        width: 100%;
+        height: calc(100vh - 70px);
+        background-color: rgba(61, 58, 55, 0.98);
+        z-index: 99;
+        transition: transform 0.3s ease;
+        transform: translateX(100%);
+        display: block;
+    }
+
+    #main-nav.open {
+        transform: translateX(0);
+    }
+
+    #main-nav ul {
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        padding-top: 20px;
+        width: 100%;
+    }
+
+    #main-nav a {
+        padding: 15px 20px;
+        display: block;
+    }
+
+    /* フォームのモバイル調整 */
+    .Form {
+        padding: 20px;
+        margin: 0 10px;
+    }
+
+    .Form-Item {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 15px;
+        padding-bottom: 15px;
+        gap: 10px;
+    }
+
+    .Form-Item-Label {
+        max-width: none;
+        width: 100%;
+        padding-top: 0;
+    }
+}

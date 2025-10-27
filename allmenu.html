@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>メニュー｜店名</title>
+  <link rel="stylesheet" href="css/menu.css/allmenu.css">
+  <link rel="stylesheet" href="css/menu.css/menu2.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Noto+Sans+JP:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<header>
+    <h1>
+        <img src="images/おためしロゴ.jpg" class="logo">
+        <span data-translate-key="shop_name">店舗名</span>
+    </h1>
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+    <label for="menu-toggle" class="menu-icon"><i class="fas fa-bars"></i></label>
+
+  <nav id="main-nav" class="main-nav">
+        <ul>
+            <li><a href="index.html" data-translate-key="home">ホーム</a></li>
+            <li><a href="shopinfo.html" data-translate-key="shopinfo">店舗情報</a></li>
+            <li><a href="contact.html" data-translate-key="contact">お問い合わせ</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+  <h2 class="page-title">メニュー</h2>
+  <section class="menu-category">
+    <h3 class="category-title">食べ物</h3>
+      <div class="menu-items" id="featured-food-container">
+    </div>
+    </section>
+
+  <section class="menu-category">
+    <h3 class="category-title">飲み物</h3>
+    <div class="menu-items" id="featured-drink-container">
+    </div>
+  </section>
+
+  <section class="menu-category">
+    <h3 class="category-title">デザート</h3>
+    <div class="menu-items" id="featured-desert-container">
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><a href="index.html"> ホームに戻る</a></p>
+</footer>
+<script src="js/menu2.js"></script>
+</body>
+</html>

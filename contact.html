@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>お問い合わせフォーム | 店舗名</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="css/cont.css/contact.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+JP:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>
+            <img src="images/おためしロゴ.jpg" class="logo" alt="店舗ロゴ">
+            <span data-translate-key="shop_name">店舗名</span>
+        </h1>
+        <nav id="main-nav">
+            <ul>
+                <li><a href="index.html">ホーム</a></li>
+                <li><a href="allmenu.html">メニュー</a></li>
+                <li><a href="shopinfo.html">店舗情報</a></li>
+            </ul>
+        </nav>
+        <div class="hamburger-menu" id="hamburger-btn"><span></span><span></span><span></span></div>
+    </header>
+
+    <main>
+        <h2 class="page-title">お問い合わせ</h2>
+
+        <section class="Form-Container">
+            <form id="contact-form" class="Form">
+                <div class="Form-Item">
+                    <label class="Form-Item-Label">氏名 <span class="Form-Item-Label-Required">必須</span></label>
+                    <input type="text" class="Form-Item-Input" placeholder="例）山田太郎" required>
+                </div>
+
+                <div class="Form-Item">
+                    <label class="Form-Item-Label">電話番号 <span class="Form-Item-Label-Required">必須</span></label>
+                    <input type="tel" class="Form-Item-Input" placeholder="例）000-0000-0000" required>
+                </div>
+
+                <div class="Form-Item">
+                    <label class="Form-Item-Label">メールアドレス <span class="Form-Item-Label-Required">必須</span></label>
+                    <input type="email" class="Form-Item-Input" placeholder="例）example@gmail.com" required>
+                </div>
+
+                <div class="Form-Item isMsg">
+                    <label class="Form-Item-Label isMsg">お問い合わせ内容 <span class="Form-Item-Label-Required">必須</span></label>
+                    <textarea class="Form-Item-Textarea" rows="6" required></textarea>
+                </div>
+
+                <div style="text-align:center;">
+                    <button type="submit" class="Form-Btn">送信する</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>Copyright © [店舗名] All Rights Reserved.</p>
+    </footer>
+
+    <script>
+    // フォーム送信ハンドラ（ダミー）
+    document.getElementById('contact-form').addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('送信されました（ダミー）');
+      this.reset();
+    });
+
+    // ハンバーガーメニューのJS
+    const hamburgerBtn = document.getElementById('hamburger-btn');
+    const navMenu = document.getElementById('main-nav');
+    if(hamburgerBtn && navMenu) {
+        hamburgerBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('open');  
+            hamburgerBtn.classList.toggle('close');
+        });
+    }
+    </script>
+</body>
+</html>

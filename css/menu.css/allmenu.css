@@ -1,0 +1,432 @@
+/*==================================
+  グローバル/共通スタイル
+  ==================================*/
+body {
+    margin: 0 auto;
+    background-color: #fcf8f3;
+    background-image: repeating-linear-gradient(135deg, rgba(160,0,0,0.02) 0px, rgba(160,0,0,0.02) 1px, transparent 1px, transparent 40px);
+    color: #3b1a11;
+    line-height: 1.8;
+    font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+h1, h2, h3, h4 {
+    color: #000000;
+    font-weight: normal;
+}
+
+/* ページタイトル共通スタイル */
+.page-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: normal;
+    padding-top: 50px;
+}
+
+.page-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 1px;
+    background-color: #A8A8A8;
+    margin: 10px auto 40px;
+}
+
+header {
+    /* 深紅の帯 */
+    background-color: rgba(144, 8, 8, 0.95);
+    color: #fff;
+    padding: 15px 30px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    max-width: 100%;
+    left: 0;
+    transform: none;
+    z-index: 100;
+    box-sizing: border-box;
+}
+
+header h1 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: 1.8rem;
+    color: #ffdca3;
+    font-weight: 700;
+}
+
+.logo {
+    height: 40px;
+    width: auto;
+}
+
+/* ナビゲーションの格納・展開スタイル（allmenu.html用） */
+.menu-toggle { display: none; }
+.menu-icon { display: none; }
+
+/* PC用ナビゲーション */
+.main-nav {
+    display: block;
+    margin-left: auto;
+}
+.main-nav ul {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.main-nav a {
+    color: #fff5e6;
+    text-decoration: none;
+    transition: color 0.25s ease, transform 0.15s ease;
+    font-weight: 600;
+    font-size: 1.05rem;
+    padding: 6px 8px;
+}
+
+.main-nav a:hover {
+    color: #ffd166;
+    transform: translateY(-2px);
+}
+
+/* ハンバーガーアイコンのスタイル (PCでは非表示) */
+.hamburger-menu { display: none; }
+
+/*==================================
+  メニュー一覧ページ (allmenu.html専用)
+  ==================================*/
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    padding-top: 100px; /* 固定ヘッダー分のパディング */
+}
+
+/* ページメインタイトル */
+.page-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: normal;
+    padding-top: 0;
+}
+
+/* カテゴリタイトル */
+.category-title {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.category-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 2px;
+    background-color: #8B4513;
+}
+
+#featured-food-container, #featured-drink-container, #featured-desert-container {
+    /* ⬇︎ 修正: 横3列と中央寄せの確定 ⬇︎ */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    justify-content: center;
+    align-items: stretch;
+    justify-items: center; /* メニューカードをセル内で中央寄せ */
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.menu-item {
+    max-width: 300px;
+    width: 100%;
+
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    border: 1px solid #e0e0e0;
+
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.menu-item img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    transition: transform 0.3s ease;
+}
+
+.menu-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.menu-info h4 {
+    font-size: 1.2em;
+    color: #2c2c2c;
+    margin: 0;
+    font-weight: bold;
+}
+
+.menu-info .description {
+    font-size: 0.9em;
+    line-height: 1.5;
+    color: #666666;
+    margin: 0;
+}
+
+.menu-info .price {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #8B4513;
+    margin-top: auto;
+    padding-top: 5px;
+}
+
+/*==================================
+  フッター共通スタイル (ヘッダーの色に統一 & 端から端まで)
+  ==================================*/
+footer {
+    margin-top: 60px;
+    text-align: center;
+    /* ⬇︎ 修正: 帯を端から端まで広げる ⬇︎ */
+    position: relative;
+    width: 100vw;
+    left: 50%;
+    transform: translateX(-50%);
+    /* ヘッダーの深紅の色合いをフッターに適用 */
+    background-color: rgba(122, 0, 0, 0.9);
+    padding: 40px 20px;
+    /* ⬇️ 修正: 文字色を確実に白に設定 ⬇️ */
+    color: #ffffff;
+}
+
+footer p {
+    margin: 5px 0;
+    color: #ffffff;
+}
+
+footer a {
+    /* ⬇️ 修正: リンクの色を白色にし、囲いを削除 ⬇️ */
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    padding: 0;
+    border: none;
+}
+
+footer a:hover {
+    color: #ffd166;
+}
+
+/*==================================
+  レスポンシブデザイン (768px以下)
+  ==================================*/
+@media (max-width: 768px) {
+    /* ヘッダーの調整 */
+    header {
+        max-width: 100%;
+        left: 0;
+        transform: none;
+        width: 100vw;
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    /* ナビゲーション（メニュー）の調整 */
+    #main-nav {
+        position: fixed;
+        top: 70px;
+        right: 0;
+        width: 100%;
+        height: calc(100vh - 70px);
+        background-color: rgba(61, 58, 55, 0.98);
+        z-index: 99;
+        transition: transform 0.3s ease;
+        transform: translateX(100%);
+        display: block;
+    }
+
+    #main-nav.open {
+        transform: translateX(0);
+    }
+
+    nav.main-nav ul, #main-nav ul {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 20px;
+    }
+
+    nav.main-nav li, #main-nav li {
+        margin: 15px 0;
+        font-size: 1.2rem;
+    }
+
+    /* ハンバーガーアイコンは表示 */
+    .hamburger-menu {
+        display: block;
+        cursor: pointer;
+        position: relative;
+        z-index: 101;
+    }
+
+    /* コンテンツブロックのパディング調整 */
+    .announcements-section,
+    .menu,
+    .section-container {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    /* メニューグリッドを1列に */
+    #featured-menu-container {
+        grid-template-columns: 1fr;
+        max-width: none;
+        justify-items: center;
+    }
+
+    /* 店舗情報ページ: 項目を縦並びに */
+    .info-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+}
+
+/*==================================
+  追加: 非常に小さい画面向け調整 (480px以下)
+  スマホの狭い表示で読みやすく、タップしやすくするための上書き
+==================================*/
+@media (max-width: 480px) {
+    /* ヘッダーとロゴ */
+    header {
+        padding: 8px 12px;
+    }
+    header h1 {
+        font-size: 1.2rem;
+        gap: 6px;
+    }
+    .logo {
+        height: 30px;
+    }
+
+    /* ハンバーガーやメニューアイコンを確実に表示 */
+    .hamburger-menu,
+    .menu-icon {
+        display: block;
+    }
+
+    /* スライダー（トップページ）を小さくして縦スペースを節約 */
+    .slider {
+        height: 340px;
+        margin-top: 0;
+    }
+    .slide { height: 100%; }
+
+    /* メニューグリッドを1列にしてカード幅を制限 */
+    #featured-food-container,
+    #featured-drink-container,
+    #featured-desert-container,
+    #featured-menu-container,
+    .menu-items {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding-left: 12px;
+        padding-right: 12px;
+        max-width: none;
+    }
+
+    .menu-item {
+        max-width: 280px;
+        padding: 12px;
+    }
+
+    .menu-item img {
+        height: 140px;
+        object-position: center top;
+    }
+
+    .page-title {
+        font-size: 1.6rem;
+        margin-bottom: 16px;
+    }
+
+    .menu-info h4 {
+        font-size: 1rem;
+    }
+    .menu-info .description {
+        font-size: 0.88rem;
+    }
+
+    /* お知らせやギャラリーの余白調整 */
+    .announcements-section,
+    .gallery-grid {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+    .gallery-grid img {
+        height: 150px;
+    }
+
+    /* フォームの縦詰めとボタン幅を100%に */
+    .Form {
+        padding: 16px;
+        margin: 0 10px;
+    }
+    .Form-Item {
+        padding: 14px 0;
+        gap: 12px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .Form-Item-Label {
+        max-width: none;
+        width: 100%;
+        font-size: 0.95rem;
+    }
+    .Form-Item-Input,
+    .Form-Item-Textarea {
+        margin-top: 8px;
+    }
+    .Form-Btn,
+    .btn-cta {
+        width: 100%;
+        font-size: 16px;
+        padding: 12px;
+    }
+
+    /* main の上パディングをやや抑えて画面を有効活用 */
+    main { padding-top: 90px; }
+
+    /* テキストの読みやすさ確保（縮小しすぎない） */
+    body { font-size: 15px; }
+}

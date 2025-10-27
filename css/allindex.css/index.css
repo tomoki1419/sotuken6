@@ -1,0 +1,742 @@
+body {
+    max-width: 100%;
+    margin: 0 auto;
+    background-color: #fcf8f3;
+    color: #333333;
+    line-height: 1.6;
+    font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+}
+
+h1 {
+    color: #ffffff;
+    font-weight: normal;
+}
+
+h2, h3, h4 {
+    color: #000000;
+    font-weight: normal;
+}
+
+/* ページタイトル共通スタイル */
+.page-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: normal;
+    padding-top: 50px;
+}
+
+.page-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 1px;
+    background-color: #A8A8A8;
+    margin: 10px auto 40px;
+}
+
+/*==================================
+  ヘッダー・ナビゲーション
+  ==================================*/
+header {
+    /* 深紅の帯 */
+    background-color: rgba(144, 8, 8, 0.95);
+    color: #fff;
+    padding: 15px 30px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    max-width: 100%;
+    left: 0;
+    transform: none;
+    z-index: 100;
+    box-sizing: border-box;
+}
+
+header h1 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: 1.8rem;
+    color: #ffdca3;
+    font-weight: 700;
+}
+
+.logo {
+    height: 40px;
+    width: auto;
+}
+
+nav ul {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+nav a {
+    color: #e5e5e5;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #b8860b;
+}
+
+/* ハンバーガーアイコンのスタイル */
+.hamburger-menu {
+    display: none;
+    cursor: pointer;
+    position: relative;
+    z-index: 101;
+}
+
+.hamburger-menu span {
+    display: block;
+    width: 30px;
+    height: 3px;
+    background-color: #ffffff;
+    transition: all 0.3s;
+    border-radius: 2px;
+}
+
+.hamburger-menu span:nth-child(2) {
+    margin: 6px 0;
+}
+
+/* ボタンクリック時のアニメーション */
+.hamburger-menu.close span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+
+.hamburger-menu.close span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger-menu.close span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+/*==================================
+  言語切り替え（language.cssから統合）
+  ==================================*/
+.language-switcher {
+    display: flex;
+    gap: 8px;
+}
+
+.lang-button {
+    background-color: #f0f0f0;
+    color: #333;
+    padding: 8px 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: bold;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.lang-button:hover {
+    background-color: #863737;
+    color: #000;
+    border-color: #aaa;
+}
+
+.lang-button.active {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/*==================================
+  トップページ用スタイル
+  ==================================*/
+
+/* ⬇︎ スライダーセクション（slider.cssから統合） ⬇︎ */
+.slider {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    /* 修正なし: ご要望通り -20px を維持 */
+    margin-top: -20px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: #666;
+    text-align: center;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+    object-fit: cover;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+.slider button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(255, 255, 255, 0.7);
+    border: none;
+    font-size: 24px;
+    padding: 10px;
+    cursor: pointer;
+    z-index: 10;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+}
+
+.slider button:hover {
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+.slider button:first-of-type {
+    left: 20px;
+}
+
+.slider button:last-of-type {
+    right: 20px;
+}
+/* ⬆︎ スライダーセクション ⬆︎ */
+
+
+/* お知らせ (news.cssの内容を統合) */
+.announcements-section {
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    padding: 20px;
+    max-width: 900px;
+    /* スライダーの下に続く標準的なマージン */
+    margin: 40px auto;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.announcements-section h3 {
+    font-size: 2rem;
+    border-bottom: 2px solid #ff7f50;
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+#news-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+#news-list li {
+    padding: 15px;
+    margin-bottom: 10px;
+    background-color: #fff;
+    border: 1px solid #eee;
+    border-radius: 5px;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.05);
+    text-align: left;
+}
+#news-list li:last-child {
+  margin-bottom: 0;
+}
+
+#news-list li strong {
+    color: #007bff;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+/* おすすめメニュー (menu.cssの内容を統合) */
+.menu {
+    margin-bottom: 50px;
+}
+
+.menu h3 {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.menu h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 2px;
+    background-color: #8B4513;
+}
+
+#featured-menu-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    justify-content: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: stretch;
+    justify-items: center;
+}
+
+.menu-item {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.menu-item img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.menu-info {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    justify-content: space-between;
+}
+
+.menu-info h4 {
+    margin: 0 0 5px 0;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.menu-info .description {
+    font-size: 0.9em;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.menu-info .price {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #8B4513;
+    margin-top: auto;
+}
+
+.view-all-menu {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.view-all-menu a {
+    text-decoration: none;
+    color: #4A4A4A;
+    font-weight: normal;
+    font-size: 1.1rem;
+    padding: 10px 20px;
+    border: 1px solid #A8A8A8;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.view-all-menu a:hover {
+    color: #2C3E50;
+    background-color: #EFEBE9;
+    border-color: #2C3E50;
+}
+
+.calendar-section {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 40px;
+    margin: 40px auto;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.calendar-section h3 {
+    font-size: 2rem;
+    border-bottom: 2px solid #8B4513;
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+footer {
+    margin-top: 60px;
+    text-align: center;
+    position: relative;
+    width: 100vw;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(122, 0, 0, 0.9);
+    padding: 40px 20px;
+    color: #ffffff;
+}
+
+footer p {
+    margin: 5px 0;
+    color: #ffffff;
+}
+
+footer a {
+    /* ⬇️ 修正: リンクの色を白色にし、囲いを削除 ⬇️ */
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    padding: 0;
+    border: none;
+}
+
+footer a:hover {
+    color: #ffd166;
+}
+
+/*==================================
+  各ページ専用スタイル
+  ==================================*/
+/* 店舗情報ページ */
+.section-container {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 30px;
+    margin-bottom: 40px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.section-container h2 {
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #dcdcdc;
+    padding-bottom: 15px;
+}
+
+.info-item {
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 15px;
+    gap: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.info-item dt {
+    font-size: 1.1rem;
+    color: #444;
+    font-weight: bold;
+    min-width: 100px;
+}
+
+.info-item dd {
+    margin: 0;
+    font-size: 1rem;
+    color: #555;
+    flex-grow: 1;
+}
+
+.info-item:hover dt {
+    color: #b8860b;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 15px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    object-fit: cover;
+}
+
+/* メニュー一覧ページ */
+.menu-category {
+    margin-bottom: 50px;
+}
+
+.category-title {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.category-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 2px;
+    background-color: #8B4513;
+}
+
+/* お問い合わせフォームページ */
+.Form {
+    margin: 30px auto;
+    max-width: 720px;
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.Form-Item {
+    border-top: 1px solid #ddd;
+    padding: 24px 0;
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.Form-Item:first-of-type {
+    border-top: none;
+}
+
+.Form-Item:last-of-type {
+    border-bottom: 1px solid #ddd;
+}
+
+.Form-Item-Label {
+    width: 100%;
+    max-width: 280px;
+    letter-spacing: 0.05em;
+    font-weight: bold;
+    font-size: 18px;
+    padding-top: 12px;
+}
+
+.Form-Item-Label.isMsg {
+    align-self: flex-start;
+}
+
+.Form-Item-Label-Required {
+    border-radius: 6px;
+    margin-right: 8px;
+    padding: 4px 8px;
+    width: auto;
+    display: inline-block;
+    text-align: center;
+    background: #ff9900;
+    color: #fff;
+    font-size: 14px;
+}
+
+.Form-Item-Input,
+.Form-Item-Textarea {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 12px 1em;
+    height: auto;
+    flex: 1;
+    width: 100%;
+    background: #f8f8f8;
+    font-size: 16px;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+
+.Form-Item-Input:focus,
+.Form-Item-Textarea:focus {
+    border-color: #ff9900;
+    box-shadow: 0 0 5px rgba(255, 153, 0, 0.5);
+    outline: none;
+}
+
+.Form-Item-Textarea {
+    height: 180px;
+    resize: vertical;
+}
+
+.Form-Item-Input::placeholder,
+.Form-Item-Textarea::placeholder {
+    color: #aaa;
+}
+
+.Form-Btn {
+    border-radius: 8px;
+    margin-top: 40px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 15px 30px;
+    width: auto;
+    font-size: 18px;
+    display: block;
+    letter-spacing: 0.1em;
+    background: #ff9900;
+    color: #fff;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.Form-Btn:hover {
+    background: #ff8c00;
+    transform: translateY(-2px);
+}
+
+/*==================================
+  レスポンシブデザイン (768px以下)
+  ==================================*/
+@media (max-width: 768px) {
+    /* スライダーボタン (slider.cssから統合) */
+    .slider button {
+        font-size: 20px;
+        width: 35px;
+        height: 35px;
+    }
+    .slider button:first-of-type {
+        left: 10px;
+    }
+    .slider button:last-of-type {
+        right: 10px;
+    }
+
+    /* ヘッダーの調整 */
+    header {
+        max-width: 100%;
+        left: 0;
+        transform: none;
+        width: 100vw;
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    /* ナビゲーション（メニュー）の調整 */
+    #main-nav {
+        position: fixed;
+        top: 70px;
+        right: 0;
+        width: 100%;
+        height: calc(100vh - 70px);
+        background-color: rgba(61, 58, 55, 0.98);
+        z-index: 99;
+        transition: transform 0.3s ease;
+        transform: translateX(100%);
+        display: block;
+    }
+
+    #main-nav.open {
+        transform: translateX(0);
+    }
+
+    #main-nav ul {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 20px;
+    }
+
+    #main-nav li {
+        margin: 15px 0;
+        font-size: 1.2rem; /* 補完 */
+    }
+
+    /* ハンバーガーアイコンは表示 */
+    .hamburger-menu {
+        display: block;
+        cursor: pointer;
+        position: relative;
+        z-index: 101;
+    }
+
+    /* コンテンツブロックのパディング調整 */
+    .announcements-section,
+    .calendar-section,
+    .menu,
+    .section-container {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    /* フォームのパディング調整 */
+    .Form {
+        padding-left: 18px;
+        padding-right: 18px;
+        padding-top: 30px;
+        padding-bottom: 30px;
+    }
+
+    /* メニューグリッドを1列に */
+    #featured-menu-container {
+        grid-template-columns: 1fr;
+        max-width: none;
+        justify-items: center; /* 継承されますが明示的に残します */
+    }
+
+    /* ギャラリーグリッドの調整 */
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+
+    /* 店舗情報ページ: 項目を縦並びに */
+    .info-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .menu-items {
+        grid-template-columns: 1fr;
+    }
+
+    /* お問い合わせフォーム: 2列レイアウトを縦並びに */
+    .Form-Item {
+        padding-left: 0;
+        padding-right: 0;
+        padding-top: 16px;
+        padding-bottom: 16px;
+        flex-wrap: wrap;
+    }
+
+    .Form-Item-Label {
+        max-width: none;
+        width: 100%;
+        padding-top: 0;
+    }
+
+    .Form-Item-Input,
+    .Form-Item-Textarea {
+        margin-left: 0;
+        margin-top: 10px;
+    }
+
+    .Form-Btn {
+        width: 100%;
+        font-size: 16px;
+    }
+}

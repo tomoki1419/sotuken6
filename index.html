@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+<title>飲食店</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/menu.css/allmenu.css">
+<link rel="stylesheet" href="css/allindex.css/index.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Noto+Sans+JP:wght@300;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/allindex.css/news.css">
+
+<body>
+<header>
+    <h1>
+        <img src="images/おためしロゴ.jpg" class="logo">
+        <span data-translate-key="shop_name">店舗名</span>
+    </h1>
+
+    <nav id="main-nav" class="main-nav">
+        <ul>
+            <li><a href="allmenu.html" data-translate-key="allmenu">メニュー</a></li>
+            <li><a href="shopinfo.html" data-translate-key="shopinfo">店舗情報</a></li>
+            <li><a href="contact.html" data-translate-key="contact">お問い合わせ</a></li>
+        </ul>
+    </nav>
+    <div class="hamburger-menu" id="hamburger-btn"><span></span><span></span><span></span></div>
+</header>
+
+<!-- 大見出し（共通テーマと連動） -->
+<h2 class="page-title">いらっしゃいませ — 当店へ</h2>
+
+<section class="slider">
+    <img src="images/ラーメン.jpg" class="slide active"　alt="濃厚なスープと自家製麺が自慢の逸品"　data-translate-key="ramen_alt">
+    <img src="images/チャーハン.jpg" class="slide"　alt="パラパラに炒めたご飯と五目具材の絶妙なハーモニー"　data-translate-key="friedrice_alt">
+    <img src="images/餃子.jpg" class="slide"　alt="肉汁あふれる特製餡を包んだ手作り焼き餃子"　data-translate-key="gyoza_alt">
+    <button onclick="prev()">←</button>
+    <button onclick="next()">→</button>
+</section>
+
+<section class="announcements-section">
+    <h3>お知らせ</h3>
+    <ul id="news-list"></ul>
+</section>
+
+<section class="menu">
+    <h3 data-translate-key="recommended_menu_title">おすすめメニュー</h3>
+    <div class="menu-items" id="featured-menu-container">
+    </div>
+    <p class="view-all-menu"><a href="allmenu.html" data-translate-key="view_all_menu">すべてのメニューを見る</a></p>
+</section>
+
+<section class="calendar-section">
+    <h3 data-translate-key="calendar_title">営業日カレンダー</h3>
+    <p data-translate-key="calendar_description">当店の営業日をご確認ください。</p>
+    <p data-translate-key="opening_hours">営業時間: 00:00 - 00:00</p>
+    <div style="width: 100%; overflow: hidden;">
+        <iframe src="https://calendar.google.com/calendar/embed?height=600&wkst=1&ctz=Asia%2FTokyo&showPrint=0&showTabs=0&showCalendars=0&showTz=0&showTitle=0&src=Z2FtZXIudG9tb2tpMTQxOUBnbWFpbC5jb20&src=Nzg4YmVkMjVjYzI4M2ExMjgzNjlhYWFyMjc2Njg1YTkwMjQ1YTU4ZjBiNDM5YTljMDBhOWI0NmNjNjA5ZWZiOEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t&color=%23039be5&color=%23ad1457" style="border-width:0" width="800" height="600" frameborder="0" scrolling="no"></iframe>
+    </div>
+</section>
+
+<footer>
+    <p data-translate-key="address">住所: 〒000-0000 東京都〇〇区〇〇1-2-3 〇〇ビル1F</p>
+    <p data-translate-key="contact_info">ご予約・お問い合わせ: <a href="tel:0000000000">000-0000-0000</a></p>
+    <p data-translate-key="copyright">&copy; [2025] [店舗名またはあなたの名前] All Rights Reserved.</p>
+</footer>
+
+<script src="js/index.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/news.js"></script>
+<script>
+// ハンバーガーメニューの安全な初期化（要素が無ければ何もしない）
+(function(){
+    const hamburgerBtn = document.getElementById('hamburger-btn');
+    const navMenu = document.getElementById('main-nav');
+
+    if (!hamburgerBtn || !navMenu) return; // どちらかがなければ処理しない
+
+    hamburgerBtn.addEventListener('click', () => {
+        // toggle する要素が存在することを再確認
+        if (navMenu) navMenu.classList.toggle('open');
+        hamburgerBtn.classList.toggle('close'); // ボタンのアニメーション用
+    });
+
+    // リンククリックでメニュー閉じる（存在確認）
+    const links = navMenu.querySelectorAll('a');
+    if (links && links.length) {
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('open');
+                hamburgerBtn.classList.remove('close');
+            });
+        });
+    }
+})();
+</script>
+</body>
+</html>
